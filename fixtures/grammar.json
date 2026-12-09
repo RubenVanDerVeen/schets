@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "imgSize": [
+    { "input": "![alt](src.png){45%}", "match": true, "alt": "alt", "src": "src.png", "pct": "45" },
+    { "input": "![pic](shot.png){50%}", "match": true, "alt": "pic", "src": "shot.png", "pct": "50" },
+    { "input": "![pic](shot.png){37.5%}", "match": true, "alt": "pic", "src": "shot.png", "pct": "37.5" },
+    { "input": "![a](b.png){100%}", "match": true, "alt": "a", "src": "b.png", "pct": "100" },
+    { "input": "![alt](src.png){450%}", "match": true, "alt": "alt", "src": "src.png", "pct": "450" },
+    { "input": "![alt](src.png){45}", "match": false },
+    { "input": "![alt](src.png)", "match": false },
+    { "input": "![alt](src.png){50 %}", "match": false }
+  ],
+  "wikilink": [
+    { "input": "[[Target#Head|Label]]", "match": true, "target": "Target", "head": "Head", "label": "Label" },
+    { "input": "[[Foo]]", "match": true, "target": "Foo", "head": null, "label": null },
+    { "input": "[[a/B#H|lbl]]", "match": true, "target": "a/B", "head": "H", "label": "lbl" },
+    { "input": "[[Some Note|my label]]", "match": true, "target": "Some Note", "head": null, "label": "my label" },
+    { "input": "[not]", "match": false },
+    { "input": "[[unclosed", "match": false },
+    { "input": "[[#Head]]", "match": false }
+  ],
+  "citation": [
+    { "input": "[web:abc123]", "match": true, "kind": "web", "id": "abc123" },
+    { "input": "[local:report.pdf]", "match": true, "kind": "local", "id": "report.pdf" },
+    { "input": "[session:abc-123]", "match": true, "kind": "session", "id": "abc-123" },
+    { "input": "[web:https://example.com]", "match": true, "kind": "web", "id": "https://example.com" },
+    { "input": "[local:dossiers/spec.md]", "match": true, "kind": "local", "id": "dossiers/spec.md" },
+    { "input": "[foo:abc]", "match": false },
+    { "input": "[web:]", "match": false }
+  ],
+  "fenceOpen": [
+    { "input": "```mermaid", "match": true, "kind": "mermaid" },
+    { "input": "```plot", "match": true, "kind": "plot" },
+    { "input": "```columns", "match": true, "kind": "columns" },
+    { "input": "```MERMAID", "match": true, "kind": "mermaid" },
+    { "input": "```Plot", "match": true, "kind": "plot" },
+    { "input": "```COLUMNS", "match": true, "kind": "columns" },
+    { "input": "```mermaid ", "match": true, "kind": "mermaid" },
+    { "input": "```python", "match": false, "kind": null },
+    { "input": "```mermaidx", "match": false, "kind": null }
+  ],
+  "columnsSplit": [
+    { "lines": ["a", "||", "b"], "parts": 2 },
+    { "lines": ["only one column"], "parts": 1 },
+    { "lines": ["a", "||", "b", "||", "c"], "parts": 3 },
+    { "lines": ["left text", "||", "right text"], "parts": 2 },
+    { "lines": ["a", "|| ", "b"], "parts": 2 },
+    { "lines": ["a", "||x", "b"], "parts": 1 },
+    { "lines": ["a", "||", "||", "b"], "parts": 3 },
+    { "lines": ["alpha", "||", "beta"], "parts": 2 }
+  ],
+  "mathAmount": [
+    { "input": "1,5", "match": true },
+    { "input": "1 5", "match": false },
+    { "input": "1", "match": true },
+    { "input": "1.5.2", "match": true },
+    { "input": "12", "match": true },
+    { "input": "0,25", "match": true },
+    { "input": "a1", "match": false },
+    { "input": "1a", "match": false },
+    { "input": "", "match": false },
+    { "input": "1,5 ", "match": false }
+  ],
+  "plotToken": [
+    { "expr": "pi*x", "compiles": true },
+    { "expr": "foo(x)", "compiles": false },
+    { "expr": "x^2 + y^2", "compiles": true },
+    { "expr": "2x", "compiles": true },
+    { "expr": "x y", "compiles": true },
+    { "expr": "sqrt(x^2 + y^2)", "compiles": true },
+    { "expr": "e^x", "compiles": true },
+    { "expr": "z", "compiles": false },
+    { "expr": "nthRoot(x, 3)", "compiles": false },
+    { "expr": "x; import os", "compiles": false }
+  ],
+  "curveColors": [
+    "#1f77b4",
+    "#ff7f0e",
+    "#2ca02c",
+    "#d62728",
+    "#9467bd",
+    "#8c564b",
+    "#e377c2",
+    "#7f7f7f",
+    "#bcbd22",
+    "#17becf"
+  ]
+}

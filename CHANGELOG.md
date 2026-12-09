@@ -10,12 +10,25 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ### Added: pending
 
-- TBD: module ports per the schets plugin plan (grammar, render, live, mermaid, plot, plot3d, wikilinks, citations), the conformance fixtures corpus, CI matrix, and the 0.1.0 release.
+- TBD: release plumbing per the schets plugin plan (CI matrix, npm publish, smoke install).
 
-## [0.1.0] - TBD
+## [0.1.0] - 2026-12-09
 
 Initial extraction of the shared note syntax from private-console and klad.
+
+### Added
+
+- `schets/grammar`: the shared note-syntax grammar: `IMG_SIZE_RE`, `SIZE_SUFFIX_RE`, `CITE_RE`, `PURE_AMOUNT_RE`, `CURVE_COLORS`, the HTML escapes and the safe-subset function compiler (`FnCompiler` + `safeSubsetCompiler`).
+- `schets/render`: `createRenderer()`: markdown to sanitised HTML (citation + wikilink chips, KaTeX math with pandoc guards, `{N%}` image widths, `mermaid`/`plot`/`columns` fences), with the injected `resolveImageSrc` hook and the opt-in `features.frontmatterTable` flag (default off).
+- `schets/live`: `createLiveMarkdown()`: the live-editor round-trip (markdown to blocks to HTML to markdown); the fence keyword's original spelling rides on `data-lang`, the fence body on `data-src`.
+- `schets/mermaid`: the lazy mermaid host: `renderMermaidBlocks()`, `watchMermaid()`, `applyMermaidTheme()`.
+- `schets/plot`: the lazy plot host: `renderPlotBlocks()`, `watchPlots()` (2D via function-plot, 3D via plotly.js-gl3d).
+- `schets/plot3d`: the 3D surface/line/vector mounts and their option parsers.
+- `schets/wikilinks`: the wikilink grammar plus link-index resolution and candidate search.
+- `schets/citations`: citation marker parsing, cited-source extraction and URL helpers.
+- `fixtures/grammar.json`: the schema-v1 conformance corpus that pins the PDF renderer to the same grammar.
 
 ---
 
 [Unreleased]: #unreleased
+[0.1.0]: #010
