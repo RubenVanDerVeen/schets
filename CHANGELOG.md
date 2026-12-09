@@ -8,9 +8,10 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
-### Added: pending
+### Added
 
-- TBD: release plumbing per the schets plugin plan (CI matrix, npm publish, smoke install).
+- CI workflow (`.github/workflows/ci.yml`): typecheck and unit tests on push and pull request, plus a `marked` peer matrix over majors 15 and 18 proving the `^15 || ^18` peer range.
+- TBD: npm publish of `schets@0.1.0` (needs registry auth) and the registry smoke install.
 
 ## [0.1.0] - 2026-12-09
 
