@@ -19,8 +19,8 @@ import {
   PURE_AMOUNT_RE,
   escapeHtml,
   escapeAttr,
-} from "./grammar";
-import { matchWikilink } from "./wikilinks";
+} from "./grammar.js";
+import { matchWikilink } from "./wikilinks.js";
 
 export interface RenderOptions {
   /** Rewrite a markdown image `src` into a fetchable URL. Undefined ⇒ the src

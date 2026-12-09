@@ -12,9 +12,9 @@ const fnPlotMock = vi.hoisted(() => vi.fn());
 // rollup, which mirrors the real bug.
 vi.mock("function-plot", () => ({ default: { __esModule: true, default: fnPlotMock } }));
 
-import { renderPlotBlocks } from "./plot";
+import { renderPlotBlocks } from "./plot.js";
 // CURVE_COLORS lives in the shared grammar (one palette for every host).
-import { CURVE_COLORS } from "./grammar";
+import { CURVE_COLORS } from "./grammar.js";
 
 const PLOT_SRC = '{"data":[{"fn":"x^2"}]}';
 const TWO_CURVE_SRC = '{"data":[{"fn":"x^2"},{"fn":"sin(x)"}]}';

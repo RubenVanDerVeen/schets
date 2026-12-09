@@ -10,7 +10,7 @@
 
 import { beforeEach, describe, it, expect, vi } from "vitest";
 import DOMPurify from "dompurify";
-import { createRenderer } from "./render";
+import { createRenderer } from "./render.js";
 
 /** Mirrors private-console frontend/src/lib/images.ts — the hook contract the
  *  renderer calls; the app injects its own BFF URLs in production. */

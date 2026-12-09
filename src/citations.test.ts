@@ -4,7 +4,7 @@ import {
   looksLikeWebUrl,
   normalizeWebUrl,
   citedSourcesFromText,
-} from "./citations";
+} from "./citations.js";
 
 describe("renderCitations", () => {
   it("returns a single text segment when there are no citations", () => {

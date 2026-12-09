@@ -5,7 +5,7 @@
 // an interval back; a numeric closure degenerates into one full-height bar
 // per sample, which paints the whole plot area in the curve colour.
 import { describe, expect, it } from "vitest";
-import { renderPlotBlocks } from "./plot";
+import { renderPlotBlocks } from "./plot.js";
 
 // The fence that reproduced the blob: two curves (one with `pi`) plus a
 // points polyline.

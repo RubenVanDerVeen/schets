@@ -7,8 +7,8 @@ import {
   parseSurfaceOptions,
   parseVectorOptions,
   sampleGrid,
-} from "./plot3d";
-import { renderPlotBlocks } from "./plot";
+} from "./plot3d.js";
+import { renderPlotBlocks } from "./plot.js";
 
 // The plotly mock records the (target, traces, layout, config) call so the
 // tests can assert on the trace payload.

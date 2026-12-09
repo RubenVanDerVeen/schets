@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   matchWikilink, buildResolution, resolveTarget,
   autocompleteQuery, filterCandidates, type LinkIndex,
-} from "./wikilinks";
+} from "./wikilinks.js";
 
 const INDEX: LinkIndex = {
   version: 1, built_at: 0, root: "/mnt/nas", base: "notes",

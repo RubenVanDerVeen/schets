@@ -14,8 +14,8 @@ import katex from "katex";
 import DOMPurify from "dompurify";
 // One grammar: the curve palette and the safe-subset rewriter live in
 // ./grammar, the 3D mounts in ./plot3d.
-import { CURVE_COLORS, rewriteExprToMath } from "./grammar";
-import { mountLine, mountSurface, mountVector } from "./plot3d";
+import { CURVE_COLORS, rewriteExprToMath } from "./grammar.js";
+import { mountLine, mountSurface, mountVector } from "./plot3d.js";
 
 /**
  * Compile a 2D fn string into the plain-math source function-plot evaluates.

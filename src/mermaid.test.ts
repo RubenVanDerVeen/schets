@@ -5,7 +5,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 const renderMock = vi.fn(async (_id: string, src: string) => ({ svg: `<svg>${src}</svg>` }));
 vi.mock("mermaid", () => ({ default: { initialize: vi.fn(), render: (...a: unknown[]) => renderMock(...(a as [string, string])) } }));
 
-import { invalidateRenderedMermaid, mermaidThemeFor, renderMermaidBlocks } from "./mermaid";
+import { invalidateRenderedMermaid, mermaidThemeFor, renderMermaidBlocks } from "./mermaid.js";
 
 // The vitest environment is jsdom, so the global document is this file's own
 // DOM (the port source built a throwaway JSDOM per test; jsdom ships no type

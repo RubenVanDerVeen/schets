@@ -12,7 +12,7 @@
 //     pin the shared ones from ./grammar (one grammar, all renderers).
 
 import { describe, it, expect } from "vitest";
-import { createLiveMarkdown, type Block, type LiveHooks } from "./live";
+import { createLiveMarkdown, type Block, type LiveHooks } from "./live.js";
 
 /** The host hooks, mirroring private-console's images.ts / noteFiles.ts. */
 const hooks: LiveHooks = {

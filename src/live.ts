@@ -18,8 +18,8 @@
 //      limitation (its own "ponytail" comment) closes here.
 
 import katex from "katex";
-import { matchWikilink } from "./wikilinks";
-import { CITE_RE, PURE_AMOUNT_RE, SIZE_SUFFIX_RE, escapeAttr, escapeHtml } from "./grammar";
+import { matchWikilink } from "./wikilinks.js";
+import { CITE_RE, PURE_AMOUNT_RE, SIZE_SUFFIX_RE, escapeAttr, escapeHtml } from "./grammar.js";
 
 /** The app-side helpers the host injects (HC: images.ts + noteFiles.ts). */
 export interface LiveHooks {

@@ -18,7 +18,7 @@ import {
   escapeHtml,
   rewriteExprToMath,
   safeSubsetCompiler,
-} from "./grammar";
+} from "./grammar.js";
 
 /** The render arm derives its anchored form from the same pattern source:
  *  one pattern, flag forms per use-site. */

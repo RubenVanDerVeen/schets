@@ -8,7 +8,7 @@
 // plot, never at boot. data-src is never rewritten: the editor serializer
 // reads data-src only, so the mounted canvas can never leak into markdown.
 
-import { CURVE_COLORS, compileSurfaceFn, rewriteExprToMath } from "./grammar";
+import { CURVE_COLORS, compileSurfaceFn, rewriteExprToMath } from "./grammar.js";
 
 // Name-compat re-exports: the curve palette and the safe-subset compiler
 // used to live here. They now live in the shared grammar (one grammar, one

@@ -1,4 +1,4 @@
-import { CITE_RE } from "./grammar";
+import { CITE_RE } from "./grammar.js";
 
 /** Segment produced by renderCitations */
 export type Segment =
