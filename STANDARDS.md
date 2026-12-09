@@ -88,7 +88,7 @@ schets/
 ├── .githooks/commit-msg            ← Conventional Commits enforcement
 ├── src/                            ← modules + colocated tests (grammar, render, live, mermaid, plot, plot3d, wikilinks, citations)
 ├── fixtures/                       ← grammar.json conformance corpus
-└── docs/artifacts/features/schets/ ← design + plan (process meta-documents)
+└── docs/artifacts/features/schets/ ← design + plan + report (process meta-documents)
 ```
 
 ## Source vs generated
