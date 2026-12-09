@@ -11,7 +11,6 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 ### Added
 
 - CI workflow (`.github/workflows/ci.yml`): typecheck and unit tests on push and pull request, plus a `marked` peer matrix over majors 15 and 18 proving the `^15 || ^18` peer range.
-- TBD: npm publish of `schets@0.1.0` (needs registry auth) and the registry smoke install.
 
 ## [0.1.0] - 2026-12-09
 
@@ -31,5 +30,5 @@ Initial extraction of the shared note syntax from private-console and klad.
 
 ---
 
-[Unreleased]: #unreleased
-[0.1.0]: #010
+[Unreleased]: https://github.com/RubenVanDerVeen/schets/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/RubenVanDerVeen/schets/releases/tag/v0.1.0
