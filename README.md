@@ -1,6 +1,6 @@
 # schets
 
-schets (Dutch: sketch) is a framework-agnostic TypeScript package that owns the custom note syntax shared by [private-console](https://github.com/RubenVanDerVeen/private-console) and [klad](https://github.com/RubenVanDerVeen/klad): columns, mermaid and plot fences, KaTeX math with pandoc guards, `![alt](src){N%}` image width suffixes, citations, and wikilinks. It ships the grammar, the markdown renderer, the lazy render hosts, and a live-editor round-trip, so every consumer renders one syntax identically.
+schets (Dutch: sketch) is a framework-agnostic TypeScript package that owns the custom note syntax shared by private-console and [klad](https://github.com/RubenVanDerVeen/klad): columns, mermaid and plot fences, KaTeX math with pandoc guards, `![alt](src){N%}` image width suffixes, citations, and wikilinks. It ships the grammar, the markdown renderer, the lazy render hosts, and a live-editor round-trip, so every consumer renders one syntax identically.
 
 Extracted from both source repos: the grammar used to live in 3-4 copies per project and was already drifting. schets is the single owner: one regex set, one curve palette, one safe-subset expression grammar, one round-trip contract.
 

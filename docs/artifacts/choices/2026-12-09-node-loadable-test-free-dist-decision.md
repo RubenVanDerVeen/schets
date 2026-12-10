@@ -2,7 +2,7 @@
 
 - Date: 2026-12-09
 - Status: active
-- Source: docs/artifacts/features/schets/2026-12-09-schets-plugin-report.md (deviation 15, commit 1abade5)
+- Source: docs/artifacts/features/schets/2026-12-09-schets-plugin-report.md (deviation 15, commit 6e0b695)
 
 ## Choice
 `dist/` must import under plain Node ESM and ship no tests: `module`/`moduleResolution` are `nodenext`/`nodenext`, every relative source import carries an explicit `.js` suffix, a separate `tsconfig.build.json` excludes `src/**/*.test.ts` from `npm run build` (typecheck still covers tests), and vitest explicitly excludes `dist/**`.

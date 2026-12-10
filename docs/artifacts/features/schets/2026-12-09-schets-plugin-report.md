@@ -10,7 +10,7 @@
 
 The plan extracted the shared custom note syntax (grammar, renderer, lazy render hosts, live-editor round-trip) from private-console and klad into a new framework-agnostic TypeScript ESM package `schets`, version 0.1.0, with a conformance fixture corpus for the Python PDF mirror, a CI matrix proving the marked 15/18 peer range, a public GitHub remote, and a publish step. Everything up to and including the local-tarball smoke install shipped and is verified. The publish itself is blocked on missing npm credentials: the executor stopped at `npm whoami` (ENEEDAUTH) rather than falling back to a scoped or private name, per the plan's instruction. The remaining user steps are authentication, `npm publish --access public`, the annotated `v0.1.0` tag, the tag push, and a registry smoke install.
 
-Deviation highlights: a between-tasks packaging fix (commit 1abade5) made `dist/` Node-ESM-loadable and kept tests out of the tarball; the live arm gained a `data-lang` fence-keyword carrier and a chunker atomic-region extension that closes private-console's documented ponytail limitation; DOMPurify's allow-list drops HC's `target` attribute (watch item for the HC migration). Twenty-one deviations are recorded below, three ponytail deferrals ride in the code, and the choices registry ([`docs/artifacts/choices/`](../../choices/index.md)) now holds 15 decision records from this run.
+Deviation highlights: a between-tasks packaging fix (commit 6e0b695) made `dist/` Node-ESM-loadable and kept tests out of the tarball; the live arm gained a `data-lang` fence-keyword carrier and a chunker atomic-region extension that closes private-console's documented ponytail limitation; DOMPurify's allow-list drops HC's `target` attribute (watch item for the HC migration). Twenty-one deviations are recorded below, three ponytail deferrals ride in the code, and the choices registry ([`docs/artifacts/choices/`](../../choices/index.md)) now holds 15 decision records from this run.
 
 ## Task 8 facts (private-console's migration run consumes these verbatim)
 
@@ -29,19 +29,19 @@ All commits on `main`, oldest to newest, all pushed to origin/main:
 
 | Commit | Subject |
 | --- | --- |
-| 2266281 | chore: scaffold schets package repo with plan docs |
-| 64420ef | feat(grammar): port shared regexes, curve palette and safe-subset fn compiler |
-| 6d555e7 | feat(wikilinks,citations): port pure grammar modules with tests |
-| a6386e6 | feat(render): port marked renderer with injectable hooks and unified math fixes |
-| 4e50b2d | feat(hosts): port mermaid, 2D and 3D plot hosts over the shared grammar |
-| e14e41e | feat(live): port live-editor round-trip with injected hooks and unified fences |
-| 1abade5 | fix(build): emit Node-loadable ESM without compiled tests (packaging fix between Tasks 6 and 7, not in the plan) |
-| f9663b0 | feat(fixtures): grammar conformance corpus, README and package finalization |
-| 2442f63 | chore(ci): test matrix across marked 15 and 18 |
-| 57c318a | chore(ci): bump checkout and setup-node to v7 |
-| 6719e30 | chore(structure): drop dead scaffold test, kebab-case test name, fix changelog refs |
+| bf9863d | chore: scaffold schets package repo with plan docs |
+| 722a794 | feat(grammar): port shared regexes, curve palette and safe-subset fn compiler |
+| 1679cc4 | feat(wikilinks,citations): port pure grammar modules with tests |
+| 6df9783 | feat(render): port marked renderer with injectable hooks and unified math fixes |
+| 8056920 | feat(hosts): port mermaid, 2D and 3D plot hosts over the shared grammar |
+| 43cafea | feat(live): port live-editor round-trip with injected hooks and unified fences |
+| 6e0b695 | fix(build): emit Node-loadable ESM without compiled tests (packaging fix between Tasks 6 and 7, not in the plan) |
+| b282bc1 | feat(fixtures): grammar conformance corpus, README and package finalization |
+| 702214f | chore(ci): test matrix across marked 15 and 18 |
+| 1653b93 | chore(ci): bump checkout and setup-node to v7 |
+| 7cf4b00 | chore(structure): drop dead scaffold test, kebab-case test name, fix changelog refs |
 
-The final docs commit for this close-out (execution report + choices registry + catalog freshness) lands after 6719e30.
+The final docs commit for this close-out (execution report + choices registry + catalog freshness) lands after 7cf4b00.
 
 ## Files changed (whole run, 38 files, 10 821 insertions)
 
@@ -92,23 +92,23 @@ This close-out adds `docs/artifacts/features/schets/2026-12-09-schets-plugin-rep
 
 | Task | Commit(s) | Delivered | Verification result |
 | --- | --- | --- | --- |
-| 1. Scaffold repo + adopt plan docs | 2266281 | `package.json` (name `schets` resolved unscoped, version 0.1.0, 8-subpath exports map, peers, dev-only display deps), `tsconfig.json`, `vitest.config.ts`, `LICENSE` (MIT), README stub, CHANGELOG, `AGENTS.md` + `STANDARDS.md` + `CLAUDE.md` shim, `.gitignore`, `.githooks/`, `src/sanity.test.ts`; plan + design docs committed as the repo's initial state | install clean; typecheck + 1 sanity test passed (at the time) |
-| 2. Grammar core | 64420ef | `src/grammar.ts` + `src/grammar.test.ts`: `IMG_SIZE_RE`, `SIZE_SUFFIX_RE`, `CITE_RE`, `PURE_AMOUNT_RE`, `CURVE_COLORS`, `escapeHtml`/`escapeAttr`, `compileSurfaceFn`, `rewriteExprToMath`, `FnCompiler` + `safeSubsetCompiler` | typecheck + grammar suite green |
-| 3. Pure modules | 6d555e7 | `src/wikilinks.ts` + `src/citations.ts` + tests; `CitedSource` type inlined (was in HC `types.ts`); `CITE_RE` imported from `./grammar`, local twin deleted | typecheck + both suites green |
-| 4. Renderer | a6386e6 | `src/render.ts` + `src/render.test.ts`: `createRenderer(opts)` factory (instance-scoped marked + extensions + 500-entry LRU), injectable `resolveImageSrc`, DOMPurify with the design's 9-attribute `ADD_ATTR`, klad's multiline `$$…$$` inline math, `features.frontmatterTable` (default off) | typecheck + render suite green |
-| 5. Render hosts | 4e50b2d | `src/mermaid.ts`, `src/plot.ts`, `src/plot3d.ts` + 4 test files: `watchMermaid`/`watchPlots` plain observers, `applyMermaidTheme(theme)`, 2D/3D routing; `CURVE_COLORS`/`compileSurfaceFn` re-exported from grammar | typecheck + all 4 host suites green |
-| 6. Live-editor round-trip | e14e41e | `src/live.ts` + `src/live.test.ts`: `createLiveMarkdown(hooks)` (instance `setNoteDir`, injected `resolveImageSrc`/`isViewerPath`/`viewerKind`), case-insensitive fences, `data-lang` keyword carrier, unified `$$…$$` chip rules + chunker atomic-region extension | typecheck + live suite green |
-| (packaging fix, not in plan) | 1abade5 | `module`/`moduleResolution` → `nodenext`/`nodenext` + explicit `.js` suffixes on every relative import; new `tsconfig.build.json` excluding `src/**/*.test.ts`; vitest excludes `dist/**` | dist became Node-ESM-loadable and test-free; later fully verified (8 subpaths load; tarball has no src/tests) |
-| 7. Fixtures + README + package finalization | f9663b0 | `fixtures/grammar.json` (schema v1: imgSize 8, wikilink 7, citation 7, fenceOpen 9, columnsSplit 8, mathAmount 10, plotToken 10, curveColors 10), `src/fixtures.test.ts`, full README, CHANGELOG 0.1.0 entry | `npm run build`: dist = 16 files (8 modules × .js + .d.ts); full suite green |
-| 8. CI matrix, remote, publish, smoke | 2442f63, 57c318a | `.github/workflows/ci.yml` (typecheck + unit tests job; marked 15/18 matrix job; `permissions: contents: read`; no secrets; no publish job), CHANGELOG `[Unreleased]` CI entry; actions/checkout and setup-node bumped v4 → v7; remote added, `main` pushed (repo already existed, see deviation 18) | 2 CI runs green (3 jobs); local marked matrix green (15.0.12: 11 files/338 tests; 18.4.1: 11 files/338 tests, pre-structure-fix counts); local-tarball smoke: `SMOKE OK`, all 7 other subpaths import from the installed package; **npm publish + v0.1.0 tag + registry smoke: pending registry auth** |
-| (structure quick-fixes) | 6719e30 | dead `src/sanity.test.ts` deleted, `src/plot.render.test.ts` → `src/plot-render.test.ts`, CHANGELOG link refs made real URLs, release-logistics line removed from `[Unreleased]` | full gate green: 337 tests / 10 files |
+| 1. Scaffold repo + adopt plan docs | bf9863d | `package.json` (name `schets` resolved unscoped, version 0.1.0, 8-subpath exports map, peers, dev-only display deps), `tsconfig.json`, `vitest.config.ts`, `LICENSE` (MIT), README stub, CHANGELOG, `AGENTS.md` + `STANDARDS.md` + `CLAUDE.md` shim, `.gitignore`, `.githooks/`, `src/sanity.test.ts`; plan + design docs committed as the repo's initial state | install clean; typecheck + 1 sanity test passed (at the time) |
+| 2. Grammar core | 722a794 | `src/grammar.ts` + `src/grammar.test.ts`: `IMG_SIZE_RE`, `SIZE_SUFFIX_RE`, `CITE_RE`, `PURE_AMOUNT_RE`, `CURVE_COLORS`, `escapeHtml`/`escapeAttr`, `compileSurfaceFn`, `rewriteExprToMath`, `FnCompiler` + `safeSubsetCompiler` | typecheck + grammar suite green |
+| 3. Pure modules | 1679cc4 | `src/wikilinks.ts` + `src/citations.ts` + tests; `CitedSource` type inlined (was in HC `types.ts`); `CITE_RE` imported from `./grammar`, local twin deleted | typecheck + both suites green |
+| 4. Renderer | 6df9783 | `src/render.ts` + `src/render.test.ts`: `createRenderer(opts)` factory (instance-scoped marked + extensions + 500-entry LRU), injectable `resolveImageSrc`, DOMPurify with the design's 9-attribute `ADD_ATTR`, klad's multiline `$$…$$` inline math, `features.frontmatterTable` (default off) | typecheck + render suite green |
+| 5. Render hosts | 8056920 | `src/mermaid.ts`, `src/plot.ts`, `src/plot3d.ts` + 4 test files: `watchMermaid`/`watchPlots` plain observers, `applyMermaidTheme(theme)`, 2D/3D routing; `CURVE_COLORS`/`compileSurfaceFn` re-exported from grammar | typecheck + all 4 host suites green |
+| 6. Live-editor round-trip | 43cafea | `src/live.ts` + `src/live.test.ts`: `createLiveMarkdown(hooks)` (instance `setNoteDir`, injected `resolveImageSrc`/`isViewerPath`/`viewerKind`), case-insensitive fences, `data-lang` keyword carrier, unified `$$…$$` chip rules + chunker atomic-region extension | typecheck + live suite green |
+| (packaging fix, not in plan) | 6e0b695 | `module`/`moduleResolution` → `nodenext`/`nodenext` + explicit `.js` suffixes on every relative import; new `tsconfig.build.json` excluding `src/**/*.test.ts`; vitest excludes `dist/**` | dist became Node-ESM-loadable and test-free; later fully verified (8 subpaths load; tarball has no src/tests) |
+| 7. Fixtures + README + package finalization | b282bc1 | `fixtures/grammar.json` (schema v1: imgSize 8, wikilink 7, citation 7, fenceOpen 9, columnsSplit 8, mathAmount 10, plotToken 10, curveColors 10), `src/fixtures.test.ts`, full README, CHANGELOG 0.1.0 entry | `npm run build`: dist = 16 files (8 modules × .js + .d.ts); full suite green |
+| 8. CI matrix, remote, publish, smoke | 702214f, 1653b93 | `.github/workflows/ci.yml` (typecheck + unit tests job; marked 15/18 matrix job; `permissions: contents: read`; no secrets; no publish job), CHANGELOG `[Unreleased]` CI entry; actions/checkout and setup-node bumped v4 → v7; remote added, `main` pushed (repo already existed, see deviation 18) | 2 CI runs green (3 jobs); local marked matrix green (15.0.12: 11 files/338 tests; 18.4.1: 11 files/338 tests, pre-structure-fix counts); local-tarball smoke: `SMOKE OK`, all 7 other subpaths import from the installed package; **npm publish + v0.1.0 tag + registry smoke: pending registry auth** |
+| (structure quick-fixes) | 7cf4b00 | dead `src/sanity.test.ts` deleted, `src/plot.render.test.ts` → `src/plot-render.test.ts`, CHANGELOG link refs made real URLs, release-logistics line removed from `[Unreleased]` | full gate green: 337 tests / 10 files |
 | Close-out (this commit) | (docs) | this report, choices registry (15 entries + index), AGENTS.md + STANDARDS.md freshness fixes | see Verification (re-run at close-out) |
 
 ## Verification
 
 Final gate and packaging, as run by the verifier and re-run at close-out (identical results):
 
-- `npm run typecheck && npx vitest run`: **10 test files / 337 tests passed**, exit 0. (11 files / 338 tests before 6719e30 deleted the dead scaffold test.)
+- `npm run typecheck && npx vitest run`: **10 test files / 337 tests passed**, exit 0. (11 files / 338 tests before 7cf4b00 deleted the dead scaffold test.)
 - `npm run build`: dist = **16 files** (8 modules × `.js` + `.d.ts`).
 - `npm pack --dry-run`: **20 files**: `dist/{8 modules}.{js,d.ts}` + `fixtures/grammar.json` + `README.md` + `LICENSE` + `package.json`; **no `src/`, no `*.test.*`**.
 - Node ESM load of all 8 subpaths from `dist/`: grammar OK, render OK, live OK, mermaid OK, plot OK, plot3d OK, wikilinks OK, citations OK (re-run at close-out: all 8 import and export non-empty).
@@ -135,13 +135,13 @@ All 21, numbered, each with impact and whether a follow-up decision is needed:
 12. **The serializer reads one extra attribute `data-lang` on fence host blocks** (the fence keyword is not part of the body on `data-src`, so a byte-identical round-trip of `` ```MERMAID `` is impossible without a carrier). Content carriers (`data-src` / `data-file-src` / `data-latex`) are unchanged; the serializer still never descends into mounted children. The RENDER arm does not emit `data-lang`, which is harmless because the render arm is one-way and never feeds `htmlToMarkdown` (its output has no `data-kind` either, so it never took the host branch in HC either). README documents `data-lang`. *Impact:* one extra attribute per fence block in live-editor DOM; HC migration watch item. *Follow-up:* none needed; registry entry as deviation 11.
 13. **The live `$$…$$` chip rules now equal the render arm's / klad's** (trim branch + pure-amount guard + "closing `$$` not followed by a digit" guard). The chunker gained an atomic-region extension so a `$$…$$` chip survives a blank line; this closes HC's own documented ponytail limitation. *Impact:* HC live-editor chip tests may need updating at migration. *Follow-up:* HC migration; registry entry `2026-12-09-live-math-chip-atomic-region-decision.md`.
 14. **HC's fixture-note test used a fixture file that does not exist in schets**, so it was ported as an inline `FIXTURE_NOTE` with the same assertion (fixture breadth reduced, mechanism coverage preserved). *Impact:* minor test-coverage shape. *Follow-up:* optional: add a real fixture note if one ever exists in this repo.
-15. **Packaging fix between Tasks 6 and 7 (commit 1abade5, NOT in the plan):** two real defects found by the Task 4 reviewer were fixed. (a) `moduleResolution: bundler` emitted extensionless relative imports, so `dist/` was NOT Node-ESM-loadable (only `grammar.js` loaded) → every source relative import now carries an explicit `.js` suffix and tsconfig moved to module/moduleResolution `nodenext`/`nodenext`. (b) `include: ["src"]` compiled `*.test.ts` into `dist/`, so tests would have shipped in the tarball → a new `tsconfig.build.json` excludes `src/**/*.test.ts` and `npm run build` uses it, while `npm run typecheck` still covers the tests. `vitest.config.ts` now explicitly excludes `dist/**` (vitest 4's defaults do not). *Impact:* the package actually works when installed and ships no tests; this is what made the smoke install meaningful. *Follow-up:* none; registry entry `2026-12-09-node-loadable-test-free-dist-decision.md`.
+15. **Packaging fix between Tasks 6 and 7 (commit 6e0b695, NOT in the plan):** two real defects found by the Task 4 reviewer were fixed. (a) `moduleResolution: bundler` emitted extensionless relative imports, so `dist/` was NOT Node-ESM-loadable (only `grammar.js` loaded) → every source relative import now carries an explicit `.js` suffix and tsconfig moved to module/moduleResolution `nodenext`/`nodenext`. (b) `include: ["src"]` compiled `*.test.ts` into `dist/`, so tests would have shipped in the tarball → a new `tsconfig.build.json` excludes `src/**/*.test.ts` and `npm run build` uses it, while `npm run typecheck` still covers the tests. `vitest.config.ts` now explicitly excludes `dist/**` (vitest 4's defaults do not). *Impact:* the package actually works when installed and ships no tests; this is what made the smoke install meaningful. *Follow-up:* none; registry entry `2026-12-09-node-loadable-test-free-dist-decision.md`.
 16. **`src/render.ts` and `src/live.ts` do not export their fence-open / columns-split regexes**, so `src/fixtures.test.ts` asserts those two corpus sections against the RENDERER's real output (host div class `mermaid`/`plot`/`md-columns`, and `md-col` div count) plus a live-arm cross-check, instead of forking a pattern into the test. The corpus's contract is token-level behavior, so this pins the tokenizer→renderer wiring as well. *Impact:* the public API stays minimal; the corpus doubles as an integration pin. *Follow-up:* none; registry entry `2026-12-09-fixture-corpus-schema-v1-decision.md`.
 17. **Fixture corpus key for a wikilink heading is `head` (schema v1) while the module's field is `heading`**; the test maps `wl.heading` against `c.head`. *Impact:* none; schema v1 is the published contract. *Follow-up:* none (same registry entry as deviation 16).
 18. **The GitHub repo already existed (public, empty) when Task 8 ran**, so `gh repo create --source=. --push` was replaced by `git remote add origin <url>` + `git push -u origin main`. *Impact:* none; same end state. *Follow-up:* none.
-19. **A second CI commit (57c318a) bumped actions/checkout and actions/setup-node from v4 to v7** after the first run flagged the v4 majors as targeting deprecated Node 20. *Impact:* CI green without deprecation annotations. *Follow-up:* none.
-20. **Structure review: 4 quick-fixes in 6719e30**: deleted the dead `src/sanity.test.ts` scaffold test (which is why the suite is 337 tests / 10 files rather than 338/11), renamed `src/plot.render.test.ts` → `src/plot-render.test.ts` (kebab-case floor), and fixed CHANGELOG's dead link refs to real GitHub URLs. *Impact:* suite count change + standards compliance. *Follow-up:* none.
-21. **Known trailer defect (not fixed, main is pushed):** commits 64420ef, 6d555e7, 4e50b2d, a6386e6, e14e41e have a blank line between `Co-Authored-By:` and `Agent-Role:`, so git's trailer parser only recognizes `Agent-Role` and GitHub co-author attribution is lost on those 5. Not rewritten (main is already pushed; no force-push). The correct contiguous trailer block is used from 2442f63 onward. *Impact:* attribution cosmetics in git history only. *Follow-up:* none; record only (this entry).
+19. **A second CI commit (1653b93) bumped actions/checkout and actions/setup-node from v4 to v7** after the first run flagged the v4 majors as targeting deprecated Node 20. *Impact:* CI green without deprecation annotations. *Follow-up:* none.
+20. **Structure review: 4 quick-fixes in 7cf4b00**: deleted the dead `src/sanity.test.ts` scaffold test (which is why the suite is 337 tests / 10 files rather than 338/11), renamed `src/plot.render.test.ts` → `src/plot-render.test.ts` (kebab-case floor), and fixed CHANGELOG's dead link refs to real GitHub URLs. *Impact:* suite count change + standards compliance. *Follow-up:* none.
+21. **Known trailer defect (not fixed, main is pushed):** commits 722a794, 1679cc4, 8056920, 6df9783, 43cafea have a blank line between `Co-Authored-By:` and `Agent-Role:`, so git's trailer parser only recognizes `Agent-Role` and GitHub co-author attribution is lost on those 5. Not rewritten (main is already pushed; no force-push). The correct contiguous trailer block is used from 702214f onward. *Impact:* attribution cosmetics in git history only. *Follow-up:* none; record only (this entry).
 
 ## ponytail: deferrals
 
@@ -192,9 +192,9 @@ See also deviations 2 (two live-editor golden strings change, same DOM semantics
 
 ## Standardization review
 
-- **Task 4 reviewer findings (code audit):** two packaging defects - dist not Node-ESM-loadable under `moduleResolution: bundler`, and `*.test.ts` compiled into `dist/`. Both **fixed** in 1abade5 (deviation 15).
-- **Structure review:** 4 quick-fixes **fixed** in 6719e30 (dead scaffold test, kebab-case test filename, CHANGELOG link refs, release-logistics line removed from `[Unreleased]`) (deviation 20).
-- **Trailer defect on 5 early commits: remains** (blank line between `Co-Authored-By:` and `Agent-Role:` on 64420ef, 6d555e7, 4e50b2d, a6386e6, e14e41e; GitHub co-author attribution lost there). Not rewritten: main is pushed, no force-push (deviation 21). Correct contiguous block from 2442f63 onward; this close-out's commit uses it too.
+- **Task 4 reviewer findings (code audit):** two packaging defects - dist not Node-ESM-loadable under `moduleResolution: bundler`, and `*.test.ts` compiled into `dist/`. Both **fixed** in 6e0b695 (deviation 15).
+- **Structure review:** 4 quick-fixes **fixed** in 7cf4b00 (dead scaffold test, kebab-case test filename, CHANGELOG link refs, release-logistics line removed from `[Unreleased]`) (deviation 20).
+- **Trailer defect on 5 early commits: remains** (blank line between `Co-Authored-By:` and `Agent-Role:` on 722a794, 1679cc4, 8056920, 6df9783, 43cafea; GitHub co-author attribution lost there). Not rewritten: main is pushed, no force-push (deviation 21). Correct contiguous block from 702214f onward; this close-out's commit uses it too.
 - **`stdctl check`:** 0 fail, 0 warn at close-out. The 1 warn from verification time (`docs/artifacts/choices/` missing) is **fixed** by this close-out creating the registry.
 - **Catalog agreement (module set):** `package.json` exports map, README Modules table, CHANGELOG 0.1.0 entry, and STANDARDS.md repo layout all enumerate the same 8 subpaths (grammar, render, live, mermaid, plot, plot3d, wikilinks, citations); no disagreement. AGENTS.md deliberately does not enumerate modules (its "Adding features" section makes the exports map + README the module catalogs), so there is nothing to disagree with.
 - **README freshness:** verified against the branch (module table, dependency model, frontmatterTable default, `data-lang` documentation, sanitising paragraph, versioning section all match the shipped code and package.json). No changes needed.
@@ -208,7 +208,7 @@ This close-out:
 - `AGENTS.md`: two staleness fixes the run created - the repo remote note now says the remote landed in Task 8 (it said "remote lands with plan Task 8"), and the release line now says 0.1.0 is built and CI-green with `npm publish` pending registry auth (it said "0.1.0 is plan Task 8").
 - `STANDARDS.md`: the repo-layout comment for `docs/artifacts/features/schets/` now lists design + plan + report (the report lands with this commit).
 - `README.md`: verified accurate, no changes (one line per the freshness check: install/module/quick-start/versioning claims all match the shipped package).
-- `CHANGELOG.md`: verified, no changes. `## [0.1.0] - 2026-12-09` lists all 8 modules accurately. `## [Unreleased]` is clean: exactly one accurate entry (the CI workflow, added by 2442f63 after the 0.1.0 entry was finalized), no release-logistics lines (removed in 6719e30), real link refs at the bottom. One note for tag time: when `v0.1.0` is cut at or after current HEAD, the CI entry in `[Unreleased]` is de facto part of the release; whoever cuts the tag may fold it into `[0.1.0]` or leave it as the first post-0.1.0 entry. Left as-is per the close-out instruction not to rewrite the 0.1.0 section.
+- `CHANGELOG.md`: verified, no changes. `## [0.1.0] - 2026-12-09` lists all 8 modules accurately. `## [Unreleased]` is clean: exactly one accurate entry (the CI workflow, added by 702214f after the 0.1.0 entry was finalized), no release-logistics lines (removed in 7cf4b00), real link refs at the bottom. One note for tag time: when `v0.1.0` is cut at or after current HEAD, the CI entry in `[Unreleased]` is de facto part of the release; whoever cuts the tag may fold it into `[0.1.0]` or leave it as the first post-0.1.0 entry. Left as-is per the close-out instruction not to rewrite the 0.1.0 section.
 - No version bump: `package.json` stays 0.1.0 (canonical source, already at target) and the CHANGELOG 0.1.0 entry is already dated; the release commit/tag is the user's step (publish is blocked).
 - No PR description: the work landed directly on `main` and the orchestrator pushes; there is no PR surface for this run.
 
@@ -222,17 +222,17 @@ This close-out:
 
 Reconstructed from the commit list and the orchestrator's run notes:
 
-1. Task 1 (scaffold) → executor → 2266281.
-2. Task 2 (grammar) → executor → 64420ef.
-3. Task 3 (wikilinks/citations) → executor → 6d555e7.
-4. Task 4 (renderer) → executor → a6386e6.
-5. Task 5 (hosts) → executor → 4e50b2d.
-6. Task 6 (live round-trip) → executor → e14e41e.
-7. Task 4 reviewer findings (two packaging defects) → packaging fix between Tasks 6 and 7 → 1abade5.
-8. Task 7 (fixtures, README, package finalization) → executor → f9663b0.
-9. Task 8 step 1 (CI workflow + CHANGELOG) → executor → 2442f63; remote added + `main` pushed (repo pre-existed, deviation 18).
-10. Task 8 CI deprecation fix → 57c318a.
-11. Structure review quick-fixes → 6719e30.
+1. Task 1 (scaffold) → executor → bf9863d.
+2. Task 2 (grammar) → executor → 722a794.
+3. Task 3 (wikilinks/citations) → executor → 1679cc4.
+4. Task 4 (renderer) → executor → 6df9783.
+5. Task 5 (hosts) → executor → 8056920.
+6. Task 6 (live round-trip) → executor → 43cafea.
+7. Task 4 reviewer findings (two packaging defects) → packaging fix between Tasks 6 and 7 → 6e0b695.
+8. Task 7 (fixtures, README, package finalization) → executor → b282bc1.
+9. Task 8 step 1 (CI workflow + CHANGELOG) → executor → 702214f; remote added + `main` pushed (repo pre-existed, deviation 18).
+10. Task 8 CI deprecation fix → 1653b93.
+11. Structure review quick-fixes → 7cf4b00.
 12. Task 8 step 3 (publish + tag): **stopped** at `npm whoami` (ENEEDAUTH, no credentials) per the plan's no-fallback instruction; no publish, no tag. Step 4 smoke ran against the local tarball instead: `SMOKE OK`.
 13. Documenter close-out (this session): report + choices registry + catalog freshness → the docs commit that carries this report.
 
