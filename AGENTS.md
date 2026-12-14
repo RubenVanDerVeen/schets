@@ -53,7 +53,7 @@ Red flags (any one = stop and fix before committing): the new item is in the sou
 - **Canonical source:** `package.json` `version` (no other sync targets).
 - **Policy:** SemVer 2.0.0; during 0.x, `0.X+1.0` MAY break and `0.X.Y+1` is fix-only. Decision table + release-cut recipe: `references/versioning.md` in the `project-standardization` skill.
 - **Trigger:** plan execution appends to `[Unreleased]` in `CHANGELOG.md`; version bumps happen at plan close-out or a deliberate release cut.
-- **Releasing:** tags `v*` (CI runs on push and PR); publishing is manual for 0.1.0 (`npm publish --access public` after the suite is green). Last release: none yet (0.1.0 is built, tested and CI-green; `npm publish` pending registry auth, see the execution report).
+- **Releasing:** tags `v*` (CI runs on push and PR); publishing is manual (`npm publish --access public` after the suite is green). Last release: **v0.1.0** (2026-12-14, live on npm as `schets@0.1.0`; tag + GitHub release `v0.1.0`).
 
 ## Artifacts
 
