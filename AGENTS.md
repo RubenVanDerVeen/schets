@@ -6,7 +6,7 @@ Tier: small.
 
 ## What this is
 
-schets is a framework-agnostic TypeScript ESM npm package that owns the shared custom note syntax (columns, mermaid and plot fences, KaTeX math, image width suffixes, citations, wikilinks): grammar, rendered output, lazy render hosts, and live-editor round-trip. Extracted from private-console (primary port source) and klad (divergence reference); consumed by both.
+schets is a framework-agnostic TypeScript ESM npm package that owns the shared custom note syntax (columns, mermaid and plot fences, KaTeX math, image width suffixes, citations, wikilinks): grammar, rendered output, lazy render hosts, and live-editor round-trip. Extracted from two sibling projects (primary port source + divergence reference) and consumed by both; identities, paths, and sync obligations stay machine-local in `.agents/sibling-repos.md`.
 
 ## Stack
 
@@ -16,10 +16,10 @@ schets is a framework-agnostic TypeScript ESM npm package that owns the shared c
 
 ## Critical conventions
 
-- Port sources `/home/ruben/projects/Hobby/private-console` and `/home/ruben/projects/Tools/klad` are READ-ONLY: ports read from them, every edit lands here.
+- Port sources are READ-ONLY: ports read from them, every edit lands here. Which repos and where: `.agents/sibling-repos.md` (machine-local).
 - No Svelte, no Tauri imports. Framework-agnostic TS only.
 - Binding contract: `docs/artifacts/features/schets/2026-12-09-schets-shared-syntax-design.md` + `2026-12-09-schets-plugin-plan.md`. API names in the design are binding; source anchors are function names, not line numbers.
-- One grammar, all renderers: shared regexes and the safe-subset fn compiler live once in `src/grammar.ts`; wikilink and citation patterns stay byte-compatible with the private-console Python twins.
+- One grammar, all renderers: shared regexes and the safe-subset fn compiler live once in `src/grammar.ts`; wikilink and citation patterns stay byte-compatible with the Python twins in the port-source repo (see `.agents/sibling-repos.md`).
 
 ## Commands
 
@@ -54,6 +54,7 @@ Red flags (any one = stop and fix before committing): the new item is in the sou
 - **Policy:** SemVer 2.0.0; during 0.x, `0.X+1.0` MAY break and `0.X.Y+1` is fix-only. Decision table + release-cut recipe: `references/versioning.md` in the `project-standardization` skill.
 - **Trigger:** plan execution appends to `[Unreleased]` in `CHANGELOG.md`; version bumps happen at plan close-out or a deliberate release cut.
 - **Releasing:** tags `v*` (CI runs on push and PR); publishing is manual (`npm publish --access public` after the suite is green). Last release: **v0.1.0** (2026-12-14, live on npm as `schets@0.1.0`; tag + GitHub release `v0.1.0`).
+- **Downstream sync:** whenever schets gets a new version, its dependent repos are updated too. Who they are, current declarations, and the update flow: `.agents/sibling-repos.md` (machine-local, gitignored).
 
 ## Artifacts
 
