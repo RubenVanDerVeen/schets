@@ -1,10 +1,10 @@
 # Decision: adopt klad's object-only plot-JSON gate (third klad adoption)
 
 - Date: 2026-12-16
-- Status: accepted
+- Status: active
 - Source: docs/artifacts/features/plot-json-object-gate/2026-12-16-plot-json-object-gate-plan.md (Task 1)
 
-## Context
+## Choice
 
 schets 0.1.0 renders valid-but-non-object plot-fence JSON (`"x"`, `[1,2]`, `5`, `true`) as a
 silent empty chart. klad's pre-migration renderer (deleted `src/rich-blocks.ts`, commit
@@ -14,8 +14,6 @@ rather than patching it locally: the gate belongs in schets.
 
 The 2026-12-09 shared-syntax design positions klad's render/rich-blocks as divergence
 references, not port targets, except two adoptions (multiline `$$`, frontmatter-table).
-
-## Decision
 
 Adopt klad's object-only plot gate as the **third klad adoption**. In `renderPlotBlocks'`
 mount loop, plot JSON that parses successfully but is not an object (`null`, an array, or a
@@ -29,15 +27,18 @@ Object payloads (including `{}`) keep all current behavior: 2D function-plot pat
 inherit the gate (they converge on the same mount loop). The 2026-12-09 design doc stays
 unedited; this entry extends its adoptions list from two to three.
 
-Alternatives rejected: a klad-shaped `parsePlotSrc` helper (single call site, indirection
-without a second consumer); unifying all parse sites behind one helper (touches
-`renderIntoWrap`'s signature and the reset-view closure for no behavioral gain).
+Error-path correction only, no API change: released as patch **0.1.1**.
 
-## Consequences
+## Alternatives rejected
 
-- Error-path correction only, no API change: released as patch **0.1.1**.
-- klad's revisit trigger (from its gap decision) fires after publish: bump the `schets`
-  dependency, un-skip the pinned test, drop the CHANGELOG Known-issues entry. klad's
-  `^0.1.0` range already admits 0.1.1.
-- hermes-console inherits the stricter behavior (garbage payloads show `plot-error` instead
-  of an empty chart), intended unification; its suite has no pin of the old behavior.
+- a klad-shaped `parsePlotSrc` helper (single call site, indirection without a second consumer).
+- unifying all parse sites behind one helper (touches `renderIntoWrap`'s signature and the reset-view closure for no behavioral gain).
+
+## Revisit when
+
+klad's revisit trigger (from its gap decision) fires after publish: bump the `schets`
+dependency, un-skip the pinned test, drop the CHANGELOG Known-issues entry. klad's
+`^0.1.0` range already admits 0.1.1.
+
+hermes-console inherits the stricter behavior (garbage payloads show `plot-error` instead
+of an empty chart), intended unification; its suite has no pin of the old behavior.

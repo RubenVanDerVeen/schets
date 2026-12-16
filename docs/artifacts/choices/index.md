@@ -19,4 +19,4 @@ Cross-feature decision records. One row per decision; the entries live beside th
 | 2026-12-09 | fixture corpus schema v1 | active | [2026-12-09-fixture-corpus-schema-v1-decision.md](2026-12-09-fixture-corpus-schema-v1-decision.md) |
 | 2026-12-09 | publish gated on registry auth | active | [2026-12-09-publish-gated-on-registry-auth-decision.md](2026-12-09-publish-gated-on-registry-auth-decision.md) |
 | 2026-12-09 | display libraries stay lazy imports, never dependencies | active | [2026-12-09-lazy-display-deps-decision.md](2026-12-09-lazy-display-deps-decision.md) |
-| 2026-12-16 | adopt klad's object-only plot-JSON gate (third klad adoption) | accepted | [2026-12-16-plot-json-object-gate-decision.md](2026-12-16-plot-json-object-gate-decision.md) |
+| 2026-12-16 | adopt klad's object-only plot-JSON gate (third klad adoption) | active | [2026-12-16-plot-json-object-gate-decision.md](2026-12-16-plot-json-object-gate-decision.md) |
