@@ -1,4 +1,4 @@
-# Decision: adopt klad's object-only plot-JSON gate (third klad adoption)
+# Adopt klad's object-only plot-JSON gate (third klad adoption)
 
 - Date: 2026-12-16
 - Status: active
@@ -29,6 +29,9 @@ unedited; this entry extends its adoptions list from two to three.
 
 Error-path correction only, no API change: released as patch **0.1.1**.
 
+hermes-console inherits the stricter behavior (garbage payloads show `plot-error` instead
+of an empty chart), intended unification; its suite has no pin of the old behavior.
+
 ## Alternatives rejected
 
 - a klad-shaped `parsePlotSrc` helper (single call site, indirection without a second consumer).
@@ -39,6 +42,3 @@ Error-path correction only, no API change: released as patch **0.1.1**.
 klad's revisit trigger (from its gap decision) fires after publish: bump the `schets`
 dependency, un-skip the pinned test, drop the CHANGELOG Known-issues entry. klad's
 `^0.1.0` range already admits 0.1.1.
-
-hermes-console inherits the stricter behavior (garbage payloads show `plot-error` instead
-of an empty chart), intended unification; its suite has no pin of the old behavior.
