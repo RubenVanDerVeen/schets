@@ -12,6 +12,10 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 - CI workflow (`.github/workflows/ci.yml`): typecheck and unit tests on push and pull request, plus a `marked` peer matrix over majors 15 and 18 proving the `^15 || ^18` peer range.
 
+### Fixed
+
+- `schets/plot`: valid-but-non-object plot-fence JSON (`null`, arrays, scalars such as `"x"`, `5`, `true`) now renders the `plot-error` path with visible source instead of a silent empty chart, adopting klad's object-only plot gate (the third klad adoption).
+
 ## [0.1.0] - 2026-12-09
 
 Initial extraction of the shared note syntax from private-console and klad.
