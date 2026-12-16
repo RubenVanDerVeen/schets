@@ -8,9 +8,11 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-16
+
 ### Added
 
-- CI workflow (`.github/workflows/ci.yml`): typecheck and unit tests on push and pull request, plus a `marked` peer matrix over majors 15 and 18 proving the `^15 || ^18` peer range.
+- CI workflow (`.github/workflows/ci.yml`): typecheck and unit tests on push and pull request, plus a `marked` peer matrix over majors 15 and 18 proving the `^15 || ^18` peer range. (Landed after the v0.1.0 tag and already announced in the v0.1.0 GitHub release notes; recorded here so no CHANGELOG entry is lost.)
 
 ### Fixed
 
@@ -34,5 +36,6 @@ Initial extraction of the shared note syntax from private-console and klad.
 
 ---
 
-[Unreleased]: https://github.com/RubenVanDerVeen/schets/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/RubenVanDerVeen/schets/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/RubenVanDerVeen/schets/releases/tag/v0.1.1
 [0.1.0]: https://github.com/RubenVanDerVeen/schets/releases/tag/v0.1.0

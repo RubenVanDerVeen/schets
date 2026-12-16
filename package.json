@@ -1,6 +1,6 @@
 {
   "name": "schets",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Custom note syntax: grammar, rendering, live-editor round-trip (columns/mermaid/plot fences, KaTeX math, image width suffixes, citations, wikilinks)",
   "type": "module",
   "license": "MIT",
