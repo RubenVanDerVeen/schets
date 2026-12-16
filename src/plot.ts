@@ -280,10 +280,21 @@ export async function renderPlotBlocks(root: ParentNode): Promise<void> {
     // have no `type` field). Unknown discriminators fall back to the
     // textContent fallback so an editor typo can't crash the render.
     let peek: unknown = null;
+    let parsed = false;
     try {
       peek = JSON.parse(src);
+      parsed = true;
     } catch {
       peek = null;
+    }
+    // Object-only gate (third klad adoption, see
+    // docs/artifacts/choices/2026-12-16-plot-json-object-gate-decision.md):
+    // plot JSON that parses to null, an array, or a scalar is a payload
+    // error, the same path as invalid JSON, never a silent empty chart.
+    if (parsed && (peek === null || typeof peek !== "object" || Array.isArray(peek))) {
+      node.classList.add("plot-error");
+      node.textContent = src;
+      continue;
     }
     if (peek !== null && typeof peek === "object") {
       const t = (peek as Record<string, unknown>).type;

@@ -90,6 +90,54 @@ describe("renderPlotBlocks", () => {
     expect(fnPlotMock).not.toHaveBeenCalled();
   });
 
+  it("non-object plot JSON (array): plot-error + source visible, no render call", async () => {
+    const node = plotDiv(document, { "data-src": "[1,2]" });
+    await renderPlotBlocks(document);
+    expect(node.classList.contains("plot-error")).toBe(true);
+    expect(node.textContent).toBe("[1,2]");
+    expect(fnPlotMock).not.toHaveBeenCalled();
+  });
+
+  it("non-object plot JSON (JSON string): plot-error + source visible, no render call", async () => {
+    const node = plotDiv(document, { "data-src": '"x"' });
+    await renderPlotBlocks(document);
+    expect(node.classList.contains("plot-error")).toBe(true);
+    expect(node.textContent).toBe('"x"');
+    expect(fnPlotMock).not.toHaveBeenCalled();
+  });
+
+  it("non-object plot JSON (number): plot-error + source visible, no render call", async () => {
+    const node = plotDiv(document, { "data-src": "5" });
+    await renderPlotBlocks(document);
+    expect(node.classList.contains("plot-error")).toBe(true);
+    expect(node.textContent).toBe("5");
+    expect(fnPlotMock).not.toHaveBeenCalled();
+  });
+
+  it("non-object plot JSON (boolean): plot-error + source visible, no render call", async () => {
+    const node = plotDiv(document, { "data-src": "true" });
+    await renderPlotBlocks(document);
+    expect(node.classList.contains("plot-error")).toBe(true);
+    expect(node.textContent).toBe("true");
+    expect(fnPlotMock).not.toHaveBeenCalled();
+  });
+
+  it("null payload: plot-error + source visible (pins the previously-accidental path as contract)", async () => {
+    const node = plotDiv(document, { "data-src": "null" });
+    await renderPlotBlocks(document);
+    expect(node.classList.contains("plot-error")).toBe(true);
+    expect(node.textContent).toBe("null");
+    expect(fnPlotMock).not.toHaveBeenCalled();
+  });
+
+  it("empty object plot JSON still mounts (objects are never a payload error)", async () => {
+    const node = plotDiv(document, { "data-src": "{}" });
+    await renderPlotBlocks(document);
+    expect(node.classList.contains("plot-error")).toBe(false);
+    expect(node.hasAttribute("data-rendered")).toBe(true);
+    expect(fnPlotMock).toHaveBeenCalled();
+  });
+
   it("detached nodes (streaming swap) are skipped", async () => {
     const node = plotDiv(document, { "data-src": PLOT_SRC });
     node.remove();
